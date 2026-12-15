@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Target Name="ILRepackAfterBuild" AfterTargets="Build" Condition="'$(OutputType)' == 'Exe' Or '$(OutputType)' == 'WinExe'">
+    <ItemGroup>
+      <ILRepackInputAssemblies Include="$(OutputPath)$(TargetName)$(TargetExt)" />
+      <ILRepackDependencyAssemblies Include="$(OutputPath)*.dll" />
+    </ItemGroup>
+    <ILRepack
+      Parallel="true"
+      DebugInfo="true"
+      AllowDuplicateResources="false"
+      InputAssemblies="@(ILRepackInputAssemblies);@(ILRepackDependencyAssemblies)"
+      TargetKind="SameAsPrimaryAssembly"
+      OutputFile="$(OutputPath)$(TargetName)$(TargetExt)" />
+    <Delete Files="@(ILRepackDependencyAssemblies)" />
+  </Target>
+</Project>

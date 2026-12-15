@@ -26,7 +26,7 @@
 
 ## ライブラリ
 
-* [ILMerge](https://github.com/dotnet/ILMerge)
+* [ILRepack.Lib.MSBuild.Task](https://github.com/ravibpatel/ILRepack.Lib.MSBuild.Task)
 * [Newtonsoft.Json](https://www.newtonsoft.com/json)
 * [SevenZipExtractor](https://github.com/adoconnection/SevenZipExtractor)
 
